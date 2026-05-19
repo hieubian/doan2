@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BẢO BỐI CẤU HÌNH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <div class="document-wrapper">
+        <aside class="sidebar">
+            <header class="doc-header">
+                <h1>BẢO BỐI CẤU HÌNH VIGOR</h1>
+                <p class="doc-meta">by:hgh</p>
+            </header>
+
+            <nav class="toc">
+                <strong>Nội dung:</strong>
+                <ul>
+                    <li><a href="#section-1">1. Cấu hình 2 WAN (Nhóm 4)</a></li>
+                    <li><a href="#section-2">2. Chia VLAN</a></li>
+                    <li><a href="#section-3">3. Policy Route cho VLAN</a></li>
+                    <li><a href="#section-4">4. Chặn VLAN1 truy cập Garena</a></li>
+                    <li><a href="#section-5">5. Chặn VLAN2 truy cập Facebook</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="doc-content">
+            <!-- Section 1 -->
+            <details id="section-1" class="doc-section">
+                <summary><h2>1. Cấu hình 2 WAN (Nhóm 4)</h2></summary>
+                <div class="step">
+                    <div class="copy-grid">
+                        <button class="copy-btn" data-copy="192.168.220.55">
+                            <span class="btn-label">IP Address</span>
+                            <span class="btn-value">192.168.220.55</span>
+                        </button>
+                        <button class="copy-btn" data-copy="192.168.220.1">
+                            <span class="btn-label">Gateway</span>
+                            <span class="btn-value">192.168.220.1</span>
+                        </button>
+                        <button class="copy-btn" data-copy="255.255.255.0">
+                            <span class="btn-label">Subnet Mask</span>
+                            <span class="btn-value">255.255.255.0</span>
+                        </button>
+                        <button class="copy-btn" data-copy="nhom4">
+                            <span class="btn-label">Username</span>
+                            <span class="btn-value">nhom4</span>
+                        </button>
+                        <button class="copy-btn" data-copy="nhom4">
+                            <span class="btn-label">Password</span>
+                            <span class="btn-value">nhom4</span>
+                        </button>
+                    </div>
+                </div>
+            </details>
+
+            <hr class="divider">
+
+            <!-- Section 2 -->
+            <details id="section-2" class="doc-section">
+                <summary><h2>2. Chia VLAN</h2></summary>
+                <div class="step">
+                    <div class="copy-grid">
+                        <button class="copy-btn" data-copy="192.168.100.1">
+                            <span class="btn-label">VLAN 1</span>
+                            <span class="btn-value">192.168.100.1</span>
+                        </button>
+                        <button class="copy-btn" data-copy="192.168.101.1">
+                            <span class="btn-label">VLAN 2</span>
+                            <span class="btn-value">192.168.101.1</span>
+                        </button>
+                        <button class="copy-btn" data-copy="255.255.255.0">
+                            <span class="btn-label">Subnet Mask</span>
+                            <span class="btn-value">255.255.255.0</span>
+                        </button>
+                    </div>
+                </div>
+            </details>
+
+            <hr class="divider">
+
+            <!-- Section 3 -->
+            <details id="section-3" class="doc-section">
+                <summary><h2>3. Policy Route</h2></summary>
+
+                <div class="step">
+                    <h3>3.1. Tạo IP Object VLAN 1</h3>
+                    <div class="copy-grid">
+                        <button class="copy-btn" data-copy="VLAN1_NET">
+                            <span class="btn-label">Name</span>
+                            <span class="btn-value">VLAN1_NET</span>
+                        </button>
+                        <button class="copy-btn" data-copy="Range Address">
+                            <span class="btn-label">Address Type</span>
+                            <span class="btn-value">Range Address</span>
+                        </button>
+                        <div class="copy-group">
+                            <button class="copy-btn" data-copy="192.168.100.1">
+                                <span class="btn-label">Start IP Address</span>
+                                <span class="btn-value">192.168.100.1</span>
+                            </button>
+                            <button class="copy-btn" data-copy="192.168.100.254">
+                                <span class="btn-label">End IP Address</span>
+                                <span class="btn-value">192.168.100.254</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>3.2. Tạo IP Object VLAN 2</h3>
+                    <div class="copy-grid">
+                        <button class="copy-btn" data-copy="VLAN2_NET">
+                            <span class="btn-label">Name</span>
+                            <span class="btn-value">VLAN2_NET</span>
+                        </button>
+                        <button class="copy-btn" data-copy="Range Address">
+                            <span class="btn-label">Address Type</span>
+                            <span class="btn-value">Range Address</span>
+                        </button>
+                        <div class="copy-group">
+                            <button class="copy-btn" data-copy="192.168.101.1">
+                                <span class="btn-label">Start IP Address</span>
+                                <span class="btn-value">192.168.101.1</span>
+                            </button>
+                            <button class="copy-btn" data-copy="192.168.101.254">
+                                <span class="btn-label">End IP Address</span>
+                                <span class="btn-value">192.168.101.254</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>3.3. Tạo Policy Route cho VLAN 1</h3>
+                    <p>Không failback.</p>
+                </div>
+
+                <div class="step">
+                    <h3>3.4. Tạo Policy Route cho VLAN 2</h3>
+                    <p>Có tính năng <em>failback</em>.</p>
+                </div>
+            </details>
+
+            <hr class="divider">
+
+            <!-- Section 4 -->
+            <details id="section-4" class="doc-section">
+                <summary><h2>4. Chặn VLAN1 truy cập Garena.vn</h2></summary>
+
+                <div class="step">
+                    <h3>4.1. Lấy IP Garena</h3>
+                    <div class="copy-grid">
+                        <button class="copy-btn" data-copy="137.59.117.192">
+                            <span class="btn-label">IP 1</span>
+                            <span class="btn-value">137.59.117.192</span>
+                        </button>
+                        <button class="copy-btn" data-copy="137.59.117.191">
+                            <span class="btn-label">IP 2</span>
+                            <span class="btn-value">137.59.117.191</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>4.2. Tạo IP Object cho Garena</h3>
+                    <div class="copy-grid">
+                        <button class="copy-btn" data-copy="GARENA_IP_1">
+                            <span class="btn-label">Object 1</span>
+                            <span class="btn-value">GARENA_IP_1</span>
+                        </button>
+                        <button class="copy-btn" data-copy="GARENA_IP_2">
+                            <span class="btn-label">Object 2</span>
+                            <span class="btn-value">GARENA_IP_2</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>4.3. Tạo IP Group cho Garena</h3>
+                    <div class="copy-grid">
+                        <button class="copy-btn" data-copy="GARENA_GROUP">
+                            <span class="btn-label">Group Name</span>
+                            <span class="btn-value">GARENA_GROUP</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>4.4. Tạo Firewall Rule chặn Garena</h3>
+                    <div class="copy-grid">
+                        <button class="copy-btn" data-copy="BLOCK_VLAN1_TO_GARENA">
+                            <span class="btn-label">Rule Name</span>
+                            <span class="btn-value">BLOCK_VLAN1_TO_GARENA</span>
+                        </button>
+                    </div>
+                </div>
+            </details>
+
+            <hr class="divider">
+
+            <!-- Section 5 -->
+            <details id="section-5" class="doc-section">
+                <summary><h2>5. Chặn VLAN2 truy cập Facebook</h2></summary>
+
+                <div class="step">
+                    <h3>5.1. Tạo Keyword Object</h3>
+                    <div class="copy-grid">
+                        <div class="copy-group">
+                            <button class="copy-btn" data-copy="FACEBOOK_COM">
+                                <span class="btn-label">Name</span>
+                                <span class="btn-value">FACEBOOK_COM</span>
+                            </button>
+                            <button class="copy-btn" data-copy="facebook.com">
+                                <span class="btn-label">Contents</span>
+                                <span class="btn-value">facebook.com</span>
+                            </button>
+                        </div>
+                        <div class="copy-group">
+                            <button class="copy-btn" data-copy="FB_COM">
+                                <span class="btn-label">Name</span>
+                                <span class="btn-value">FB_COM</span>
+                            </button>
+                            <button class="copy-btn" data-copy="fb.com">
+                                <span class="btn-label">Contents</span>
+                                <span class="btn-value">fb.com</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>5.2. Tạo Keyword Group</h3>
+                    <div class="copy-grid">
+                        <button class="copy-btn" data-copy="FACEBOOK_GROUP">
+                            <span class="btn-label">Group Name</span>
+                            <span class="btn-value">FACEBOOK_GROUP</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>5.3. Tạo URL Filter Profile</h3>
+                    <div class="copy-grid">
+                        <button class="copy-btn" data-copy="BLOCK_FACEBOOK">
+                            <span class="btn-label">Profile Name</span>
+                            <span class="btn-value">BLOCK_FACEBOOK</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>5.4. Tạo DNS Filter Profile (Tuỳ Chọn)</h3>
+                    <div class="copy-grid">
+                        <button class="copy-btn" data-copy="DNS_FB_FILTER">
+                            <span class="btn-label">Profile Name</span>
+                            <span class="btn-value">DNS_FB_FILTER</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>5.5. Cấu hình DNS cho VLAN 2</h3>
+                </div>
+
+                <div class="step">
+                    <h3>5.6. Tạo Firewall Rule cho VLAN 2</h3>
+                </div>
+            </details>
+
+            <!-- Lệnh CMD nhanh -->
+            <div class="cmd-box">
+                <h3>Các lệnh CMD nhanh</h3>
+                <div class="copy-grid">
+                    <button class="copy-btn" data-copy="ipconfig /release">
+                        <span class="btn-value">ipconfig /release</span>
+                    </button>
+                    <button class="copy-btn" data-copy="ipconfig /renew">
+                        <span class="btn-value">ipconfig /renew</span>
+                    </button>
+                    <button class="copy-btn" data-copy="ipconfig /all">
+                        <span class="btn-value">ipconfig /all</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="doc-footer">
+        </footer>
+    </div>
+
+    <!-- Thông báo khi copy -->
+    <div id="copy-toast" class="toast">Đã copy!</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toast = document.getElementById('copy-toast');
+            let timeoutId;
+
+            // Accordion Logic: Keep only one section open at a time for maximum compactness
+            const allDetails = document.querySelectorAll('details.doc-section');
+            allDetails.forEach(details => {
+                details.addEventListener('toggle', (e) => {
+                    if (details.open) {
+                        allDetails.forEach(other => {
+                            if (other !== details) {
+                                other.open = false;
+                            }
+                        });
+                    }
+                });
+            });
+
+            // Copy logic
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const text = btn.getAttribute('data-copy');
+                    if (!text) return;
+                    navigator.clipboard.writeText(text).then(() => {
+                        toast.classList.add('show');
+
+                        const originalBg = btn.style.backgroundColor;
+                        const originalBorder = btn.style.borderColor;
+
+                        btn.style.backgroundColor = '#f0fdf4';
+                        btn.style.borderColor = '#22c55e';
+
+                        clearTimeout(timeoutId);
+                        timeoutId = setTimeout(() => {
+                            toast.classList.remove('show');
+                            btn.style.backgroundColor = originalBg;
+                            btn.style.borderColor = originalBorder;
+                        }, 2000);
+                    });
+                });
+            });
+
+            // Auto-open <details> when clicking sidebar TOC link
+            document.querySelectorAll('.toc a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetId = link.getAttribute('href');
+                    const details = document.querySelector(targetId);
+                    if (details && details.tagName === 'DETAILS') {
+                        details.open = true;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
